@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=owm
+Comment=Minimal, fast Wayland compositor built with Rust and Smithay
+Exec=/usr/local/bin/owm --tty
+Type=Application
+DesktopNames=owm

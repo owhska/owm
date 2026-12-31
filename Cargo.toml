@@ -1,0 +1,35 @@
+[package]
+name = "owm"
+version = "0.1.0"
+edition = "2024"
+description = "Minimal, fast Wayland compositor built with Rust and Smithay"
+
+[features]
+default = ["tty", "winit"]
+# Production backend: direct TTY/DRM/KMS + libinput + libseat
+tty = [
+    "smithay/backend_drm",
+    "smithay/backend_gbm",
+    "smithay/backend_libinput",
+    "smithay/backend_session_libseat",
+    "smithay/backend_udev",
+    "smithay/backend_egl",
+]
+# Development backend: run nested inside an existing Wayland/X11 session
+winit = ["smithay/backend_winit"]
+# Optional X11 compatibility
+xwayland = ["smithay/xwayland"]
+
+[dependencies]
+smithay = { version = "0.7", default-features = false, features = [
+    "desktop",
+    "renderer_gl",
+    "wayland_frontend",
+] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
